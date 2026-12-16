@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --verde-escuro: #123d32;
+    --verde: #176b52;
+    --verde-claro: #e8f5ee;
+    --verde-destaque: #36a77b;
+    --fundo: #f3f7f5;
+    --branco: #ffffff;
+    --texto: #263a32;
+    --cinza: #84928b;
+    --borda: #e1ebe5;
+    --sombra: 0 8px 28px rgba(18, 61, 50, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.cabecalho {
+    min-height: 76px;
+    background: var(--branco);
+    display: flex;
+    align-items: center;
+    padding: 15px 35px;
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 3px 15px rgba(0,0,0,0.03);
+}
+
+.cabecalho h1 {
+    color: var(--verde-escuro);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.cabecalho h1::before {
+    content: "✚";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--verde);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    margin-right: 12px;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 76px);
+}
+
+.conteudo {
+    flex: 1;
+    min-width: 0;
+    padding: 38px;
+    animation: aparecer .4s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.menu-lateral {
+    width: 245px;
+    min-width: 245px;
+    background: linear-gradient(180deg, #123d32, #0c2d25);
+    color: white;
+    padding: 30px 18px;
+}
+
+.menu-lateral h2 {
+    color: #9fc5b4;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 0 25px 12px;
+}
+
+.menu-lateral ul {
+    list-style: none;
+}
+
+.menu-lateral li {
+    margin-bottom: 9px;
+}
+
+.menu-lateral a {
+    display: block;
+    color: #d7e8df;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.menu-lateral a:hover {
+    background: rgba(255,255,255,.13);
+    color: white;
+    transform: translateX(4px);
+}
+
+.menu-lateral button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.08);
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.menu-lateral button:hover {
+    background: #c94d4d;
+}
+
+/* TÍTULOS */
+
+.conteudo h1,
+.conteudo h2 {
+    color: var(--verde-escuro);
+}
+
+.conteudo h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.conteudo h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.pagina-dashboard > p {
+    color: var(--cinza);
+    margin-bottom: 28px;
+}
+
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.cartao-indicador {
+    background: white;
+    padding: 27px;
+    border-radius: 17px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    position: relative;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.cartao-indicador::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background: var(--verde-destaque);
+    left: 0;
+    top: 0;
+}
+
+.cartao-indicador:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(18,61,50,.13);
+}
+
+.cartao-indicador h3 {
+    color: var(--cinza);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.cartao-indicador p {
+    color: var(--verde);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.pagina-pacientes,
+.pagina-medicos {
+    width: 100%;
+}
+
+.cabecalho-pacientes,
+.cabecalho-medicos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-pacientes h1,
+.cabecalho-medicos h1 {
+    margin: 0;
+}
+
+.tabela-pacientes,
+.tabela-medicos {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.tabela-pacientes thead,
+.tabela-medicos thead {
+    background: #e7f3ec;
+}
+
+.tabela-pacientes th,
+.tabela-medicos th {
+    color: var(--verde-escuro);
+    padding: 17px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.tabela-pacientes td,
+.tabela-medicos td {
+    padding: 17px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 14px;
+    color: #53645b;
+}
+
+.tabela-pacientes tbody tr:hover,
+.tabela-medicos tbody tr:hover {
+    background: #f5faf7;
+}
+
+.botao {
+    background: linear-gradient(135deg, #176b52, #27966b);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 23px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(23,107,82,.18);
+    transition: .25s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(23,107,82,.28);
+}
+
+.botao-acao {
+    border: none;
+    background: var(--verde-claro);
+    color: var(--verde);
+    padding: 8px 12px;
+    border-radius: 7px;
+    margin: 3px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.botao-acao:hover {
+    background: var(--verde);
+    color: white;
+}
+
+.botao-excluir {
+    background: #fdeaea;
+    color: #c34545;
+}
+
+.botao-excluir:hover {
+    background: #c34545;
+    color: white;
+}
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        linear-gradient(135deg, rgba(10,48,37,.88), rgba(20,105,77,.76)),
+        url('/fundo.png') center/cover no-repeat;
+}
+
+.formulario-login {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 42px;
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.2);
+}
+
+.formulario-login h1 {
+    color: var(--verde);
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.formulario-login h2 {
+    color: var(--cinza);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.campo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.campo-texto label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--verde-escuro);
+}
+
+.campo-texto input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    outline: none;
+    background: #f9fbfa;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.campo-texto input:focus {
+    border-color: var(--verde-destaque);
+    box-shadow: 0 0 0 4px rgba(54,167,123,.12);
+    background: white;
+}
+
+.formulario-login .botao {
+    width: 100%;
+    margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+        min-width: 0;
+        padding: 18px;
+    }
+
+    .menu-lateral ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .menu-lateral li {
+        margin: 0;
+    }
+
+    .conteudo {
+        padding: 22px;
+    }
+
+    .cabecalho-pacientes,
+    .cabecalho-medicos {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho {
+        padding: 15px 18px;
+    }
+
+    .cabecalho h1 {
+        font-size: 18px;
+    }
+
+    .formulario-login {
+        padding: 28px 22px;
+    }
+
+    .tabela-pacientes,
+    .tabela-medicos {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
